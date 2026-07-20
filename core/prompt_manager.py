@@ -1,6 +1,6 @@
-"""
-Chargement et rendu des prompts depuis le dossier prompts/.
-"""
+
+# Chargement et rendu des prompts depuis le dossier prompts/.
+
 from pathlib import Path
 
 PROMPTS_DIR = Path(__file__).parent.parent / "prompts"
@@ -9,10 +9,10 @@ PROMPTS_DIR = Path(__file__).parent.parent / "prompts"
 class PromptManager:
     @staticmethod
     def load(name: str, **variables) -> str:
-        """
-        Charge un fichier prompts/{name}.txt et remplace les variables
-        au format {{ variable }} par leur valeur.
-        """
+        
+        # Charge un fichier prompts/{name}.txt et remplace les variables
+        # au format {{ variable }} par leur valeur.
+        
         path = PROMPTS_DIR / f"{name}.txt"
         if not path.exists():
             raise FileNotFoundError(f"Prompt introuvable : {path}")

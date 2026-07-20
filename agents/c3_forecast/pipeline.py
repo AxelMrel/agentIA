@@ -1,7 +1,7 @@
-"""
-Chantier 3 - Agent Prévision & Réapprovisionnement Stock
-Analyse l'historique de sorties de stock et recommande un réapprovisionnement.
-"""
+
+# Agent Prévision & Réapprovisionnement Stock
+# Analyse l'historique de sorties de stock et recommande un réapprovisionnement.
+
 import sys
 import os
 import csv
@@ -18,8 +18,8 @@ from core.logger import get_logger
 
 logger = get_logger("c3_forecast")
 
-DELAI_FOURNISSEUR_DEFAUT = 7  # jours, à défaut d'une donnée par produit dans l'ERP
-MARGE_SECURITE = 1.3  # 30% de marge au-delà du strict minimum
+DELAI_FOURNISSEUR_DEFAUT = 7  
+MARGE_SECURITE = 1.3  
 
 
 def parser_date(valeur: str) -> date:
@@ -27,9 +27,8 @@ def parser_date(valeur: str) -> date:
 
 
 def analyser_mouvements(mouvements: list) -> dict:
-    """
-    Calcule les statistiques de sortie de stock à partir de l'historique.
-    """
+    
+    # Calcule les statistiques de sortie de stock à partir de l'historique.
     sorties = [m for m in mouvements if m["type"] == "sortie"]
 
     if not sorties:
@@ -85,25 +84,25 @@ def analyser_mouvements(mouvements: list) -> dict:
 
 
 def calculer_stock_securite(ventes_jour_moyenne: float, delai_fournisseur: int) -> float:
-    """
-    Stock de sécurité = délai fournisseur × ventes journalières moyennes (§5.2),
-    avec une marge de sécurité additionnelle.
-    """
+    
+    # Stock de sécurité = délai fournisseur × ventes journalières moyennes ,
+    # avec une marge de sécurité additionnelle.
+    
     return round(ventes_jour_moyenne * delai_fournisseur * MARGE_SECURITE, 1)
 
 
 def determiner_statut(stock_actuel: float, stock_securite: float) -> tuple[str, float]:
-    """
-    Détermine si un réapprovisionnement est nécessaire et la quantité suggérée.
-    """
+   
+    # Détermine si un réapprovisionnement est nécessaire et la quantité suggérée.
+    
     if stock_actuel <= 0:
         return "RUPTURE", round(stock_securite * 2, 0)
 
     if stock_actuel < stock_securite:
         quantite_suggeree = round((stock_securite * 1.5) - stock_actuel, 0)
-        return "ALERTE - réapprovisionnement nécessaire", max(quantite_suggeree, 1)
+        return "ALERTE  réapprovisionnement nécessaire Axel", max(quantite_suggeree, 1)
 
-    return "OK - stock suffisant", 0
+    return "OK ton  stock suffisant mon petit", 0
 
 
 def generer_justification(produit: dict, analyse: dict, stock_securite: float,
@@ -131,9 +130,9 @@ def generer_justification(produit: dict, analyse: dict, stock_securite: float,
 
 
 def analyser_produit(produit_id: int, delai_fournisseur: int = DELAI_FOURNISSEUR_DEFAUT) -> dict:
-    """
-    Pipeline complet de prévision pour un produit donné.
-    """
+    
+    # Pipeline complet de prévision pour un produit donné.
+    
     logger.info(f"=== Analyse du produit #{produit_id} ===")
 
     erp = ERPClient()
@@ -175,7 +174,7 @@ def analyser_produit(produit_id: int, delai_fournisseur: int = DELAI_FOURNISSEUR
 
 
 def analyser_tous_les_produits(delai_fournisseur: int = DELAI_FOURNISSEUR_DEFAUT) -> list:
-    """Lance l'analyse sur tous les produits de l'ERP."""
+    # Lance l'analyse sur tous les produits de l'ERP
     erp = ERPClient()
     produits = erp.get_produits()
 
@@ -188,7 +187,7 @@ def analyser_tous_les_produits(delai_fournisseur: int = DELAI_FOURNISSEUR_DEFAUT
 
 
 def exporter_csv(resultats: list, chemin: str):
-    """Export CSV/JSON compatible avec le module Gestion des stocks (§5.4)."""
+    """Export CSV/JSON compatible avec le module Gestion des stocks (5.4)."""
     with open(chemin, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow([

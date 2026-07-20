@@ -1,7 +1,7 @@
-"""
-Chantier 4 - Agent Langage Naturel ERP
-Phase 1 : lecture seule. Phase 2 : écriture avec confirmation humaine obligatoire (§6.5).
-"""
+
+# super Axel Agent Langage Naturel ERP
+# lecture seule,écriture avec confirmation humaine obligatoire.
+
 import sys
 import os
 import json
@@ -58,7 +58,7 @@ def parser_date_facture(valeur: str) -> date:
     return datetime.fromisoformat(valeur.replace("Z", "+00:00")).date()
 
 
-# ── Actions de lecture ──────────────────────────────
+# Actions de lecture aller mon petit
 
 def executer_lister_factures(erp: ERPClient, filtres: dict) -> dict:
     statut = filtres.get("statut")
@@ -122,7 +122,7 @@ EXECUTANTS_LECTURE = {
 }
 
 
-# ── Actions d'écriture : préparation (aucune exécution ici) ──
+# Actions d'écriture : préparation (aucune exécution ici ne réflechis pas mon enfant)
 
 def preparer_ajouter_stock(erp: ERPClient, params: dict) -> dict:
     """Vérifie que le produit existe et prépare un résumé de l'action, sans rien modifier."""
@@ -150,8 +150,7 @@ def preparer_ajouter_stock(erp: ERPClient, params: dict) -> dict:
 def executer_ajouter_stock(erp: ERPClient, details: dict) -> dict:
     """Exécute réellement l'ajout de stock. Appelé UNIQUEMENT après confirmation."""
     import requests
-    # Pas de route API dédiée à l'ajustement direct de stock -> on informe clairement la limite actuelle.
-    # (Cette action nécessiterait une route POST /api/produits/{id}/mouvements côté Laravel, à ajouter si besoin.)
+    
     raise NotImplementedError(
         "Aucune route API pour l'ajustement direct de stock. "
         "À ajouter côté Laravel : POST /api/produits/{id}/mouvements"
@@ -223,7 +222,7 @@ EXECUTANTS_ECRITURE = {
 }
 
 
-# ── Pipeline principal ──────────────────────────────
+# Pipeline principal aller mon petit
 
 def traiter_instruction(instruction: str, auto_confirmer: bool = False) -> dict:
     """
@@ -247,14 +246,14 @@ def traiter_instruction(instruction: str, auto_confirmer: bool = False) -> dict:
 
     erp = ERPClient()
 
-    # ── Lecture : exécution directe ──
+    # Lecture : exécution directe
     if action in ACTIONS_LECTURE:
         resultat = EXECUTANTS_LECTURE[action](erp, intention.get("filtres", {}))
         audit_logger.info(f"RESULTAT={json.dumps(resultat, ensure_ascii=False)[:300]}")
         return {"instruction": instruction, "action": action, "confiance": confiance,
                 "resultat": resultat, "message": None}
 
-    # ── Écriture : préparation, confirmation, puis exécution ──
+    # Écriture : préparation, confirmation, puis exécution
     if action in ACTIONS_ECRITURE:
         params = intention.get("parametres_ecriture", {})
         preparation = PREPARATEURS_ECRITURE[action](erp, params)

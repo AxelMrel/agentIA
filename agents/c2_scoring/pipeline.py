@@ -1,7 +1,7 @@
-"""
-Chantier 2 - Agent Scoring & Fiabilité Client
-Analyse l'historique de paiement d'un client et produit une fiche de fiabilité.
-"""
+
+#  Agent Scoring et  Fiabilité Client
+# Analyse l'historique de paiement d'un client et produit une fiche de fiabilité.
+
 import sys
 import os
 from datetime import datetime, date
@@ -13,20 +13,19 @@ from core.llm_client import LLMClient
 from core.prompt_manager import PromptManager
 from core.logger import get_logger
 
-logger = get_logger("c2_scoring")
+logger = get_logger("c2_scoring c'est parti mon kiki")
 
-SEUIL_MIN_FACTURES = 5  # §7 : scoring désactivé si < 5 factures
+SEUIL_MIN_FACTURES = 5 
 
 
 def parser_date(valeur: str) -> date:
-    """Parse une date ISO renvoyée par l'API Laravel (ex: '2026-07-15T00:00:00.000000Z')."""
+    # Parse une date ISO renvoyée par l'API Laravel.
     return datetime.fromisoformat(valeur.replace("Z", "+00:00")).date()
 
 
 def calculer_statistiques(factures: list) -> dict:
-    """
-    Calcule les métriques de paiement à partir de l'historique de factures.
-    """
+    
+    # Calcule les métriques de paiement à partir de l'historique de factures.
     total = len(factures)
     payees = [f for f in factures if f["statut"] == "payee" and f["date_paiement"]]
     impayees = [f for f in factures if f["statut"] != "payee"]
@@ -37,7 +36,7 @@ def calculer_statistiques(factures: list) -> dict:
     for f in payees:
         echeance = parser_date(f["date_echeance"])
         paiement = parser_date(f["date_paiement"])
-        delai = (paiement - echeance).days  # positif = en retard, négatif = en avance
+        delai = (paiement - echeance).days 
         delais.append(delai)
         if delai > 0:
             retards += 1
@@ -57,9 +56,8 @@ def calculer_statistiques(factures: list) -> dict:
 
 
 def determiner_profil(stats: dict) -> str:
-    """
-    Classe le client selon les 4 profils du §4.3 du cahier des charges.
-    """
+    
+    # Classe le client selon les 4 profils du §4.3 du cahier des charges.
     if stats["nb_impayees"] > 0 and stats["nb_payees"] == 0:
         return "Payeur à risque"
 
@@ -90,7 +88,7 @@ def calculer_limite_credit(stats: dict, profil: str) -> float:
         "Payeur à risque": 0.5,
     }
     facteur = multiplicateurs.get(profil, 1.0)
-    return round(stats["montant_moyen"] * facteur, -3)  # arrondi au millier
+    return round(stats["montant_moyen"] * facteur, -3)  
 
 
 def generer_fiche_texte(nom_client: str, stats: dict, profil: str, limite_credit: float) -> str:
@@ -145,7 +143,7 @@ def scorer_client(client_id: int) -> dict:
     logger.info("Génération de la fiche de synthèse...")
     fiche_texte = generer_fiche_texte(client["nom"], stats, profil, limite_credit)
 
-    # Vérification IFU (§4.4) - pas d'API DGI Bénin accessible pour l'instant
+    # Vérification IFU
     ifu_statut = "non disponible (API DGI non intégrée)"
 
     return {

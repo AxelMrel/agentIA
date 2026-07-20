@@ -1,7 +1,6 @@
-"""
-Journalisation unifiée pour tous les agents.
-Écrit à la fois en console (coloré via rich) et dans un fichier de log.
-"""
+
+# Journalisation unifiée pour tous mes agents Super Axel.
+
 import logging
 from pathlib import Path
 from rich.logging import RichHandler
@@ -14,11 +13,11 @@ def get_logger(name: str) -> logging.Logger:
     logger = logging.getLogger(name)
 
     if logger.handlers:
-        return logger  # évite les doublons de handlers si appelé plusieurs fois
+        return logger  
 
     logger.setLevel(logging.INFO)
 
-    # Handler console (coloré)
+    # Handler console 
     console_handler = RichHandler(rich_tracebacks=True, show_path=False)
     console_handler.setLevel(logging.INFO)
 

@@ -1,7 +1,7 @@
-"""
-Connecteur vers l'API DeDminiERP.
-Toutes les interactions avec l'ERP passent par cette classe.
-"""
+
+# Connecteur vers l'API DeDminiERP.
+
+
 import os
 import requests
 from dotenv import load_dotenv
@@ -46,7 +46,7 @@ class ERPClient:
             return response.json()
         return None
 
-    # ── Clients ──────────────────────────────────────────
+    # Clients de l'ERP
 
     def get_clients(self):
         return self._request("GET", "/clients")
@@ -57,7 +57,7 @@ class ERPClient:
     def get_client_factures(self, client_id: int):
         return self._request("GET", f"/clients/{client_id}/factures")
 
-    # ── Produits ─────────────────────────────────────────
+    # Produits de l'ERP
 
     def get_produits(self):
         return self._request("GET", "/produits")
@@ -68,7 +68,7 @@ class ERPClient:
     def get_produit_mouvements(self, produit_id: int):
         return self._request("GET", f"/produits/{produit_id}/mouvements")
 
-    # ── Factures ─────────────────────────────────────────
+    # Factures de l'ERP
 
     def get_factures(self, statut: str = None):
         params = {"statut": statut} if statut else {}

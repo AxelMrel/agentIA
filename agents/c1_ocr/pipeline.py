@@ -1,12 +1,12 @@
-"""
-Chantier 1 - Agent OCR Facturation
-Pipeline : fichier (PDF/image) -> texte OCR -> JSON structuré -> validation -> ERP
-"""
+
+# Chantier 1 - Agent OCR Facturation
+# Pipeline : fichier (PDF/image) -> texte OCR -> JSON structuré -> validation -> ERP
+
 import sys
 import os
 import io
 from pathlib import Path
-import fitz  # PyMuPDF
+import fitz  
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
@@ -18,15 +18,14 @@ from core.erp_client import ERPClient, ERPClientError
 from core.prompt_manager import PromptManager
 from core.logger import get_logger
 
-# Chemin explicite vers l'exécutable Tesseract (fiable même si le PATH n'est pas hérité,
-# par exemple quand ce script est lancé par un autre processus comme Laravel)
+
 pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 
-logger = get_logger("c1_ocr")
+logger = get_logger("c1_ocr c'est parti mon kiki")
 
 
 def pretraiter_image(image: Image.Image) -> Image.Image:
-    """Amélioration basique : niveaux de gris + contraste, pour aider l'OCR."""
+    #Amélioration basique : niveaux de gris + contraste, pour aider l'OCR.
     image = image.convert("L")  # niveaux de gris
     enhancer = ImageEnhance.Contrast(image)
     image = enhancer.enhance(1.5)
@@ -35,7 +34,7 @@ def pretraiter_image(image: Image.Image) -> Image.Image:
 
 
 def charger_pages(chemin_fichier: str) -> list[Image.Image]:
-    """Retourne une liste d'images PIL, une par page (PDF ou image simple)."""
+    #Retourne une liste d'images PIL, une par page.
     chemin = Path(chemin_fichier)
 
     if chemin.suffix.lower() == ".pdf":
@@ -55,7 +54,7 @@ def charger_pages(chemin_fichier: str) -> list[Image.Image]:
 
 
 def extraire_texte_ocr(images: list[Image.Image]) -> str:
-    """Extrait le texte brut de chaque page via Tesseract (français + anglais)."""
+    #Extrait le texte brut de chaque page via Tesseract .
     texte_complet = ""
     for i, image in enumerate(images, start=1):
         image_traitee = pretraiter_image(image)
@@ -67,7 +66,7 @@ def extraire_texte_ocr(images: list[Image.Image]) -> str:
 
 
 def structurer_via_llm(texte_ocr: str) -> dict:
-    """Envoie le texte OCR au LLM et récupère un JSON structuré."""
+    #Envoie le texte OCR au LLM et récupère un JSON structuré.
     prompt = PromptManager.load("ocr_extraction", texte_ocr=texte_ocr)
 
     client = LLMClient()
@@ -80,10 +79,9 @@ def structurer_via_llm(texte_ocr: str) -> dict:
 
 
 def valider_coherence(donnees: dict) -> list[str]:
-    """
-    Vérifie la cohérence des totaux (§3.2 du cahier des charges).
-    Retourne une liste d'anomalies (vide si tout est cohérent).
-    """
+    
+    # Vérifie la cohérence des totaux
+    # Retourne une liste d'anomalies (on laisse vide si tout est cohérent).
     anomalies = []
 
     lignes = donnees.get("lignes", [])
@@ -107,7 +105,7 @@ def valider_coherence(donnees: dict) -> list[str]:
 
 
 def trouver_client_id(erp: ERPClient, nom_client: str) -> int | None:
-    """Cherche un client existant dans l'ERP par correspondance approximative du nom."""
+    #Cherche un client existant dans l'ERP par correspondance approximative du nom.
     clients = erp.get_clients()
     nom_client_lower = nom_client.strip().lower()
 
@@ -123,7 +121,7 @@ def trouver_client_id(erp: ERPClient, nom_client: str) -> int | None:
 
 
 def trouver_produit_id(erp: ERPClient, reference: str) -> int | None:
-    """Cherche un produit existant dans l'ERP par référence."""
+    #Cherche un produit existant dans l'ERP par référence.
     produits = erp.get_produits()
     for produit in produits:
         if produit["reference"].strip().upper() == reference.strip().upper():
@@ -132,12 +130,8 @@ def trouver_produit_id(erp: ERPClient, reference: str) -> int | None:
 
 
 def traiter_facture(chemin_fichier: str, injecter: bool = False) -> dict:
-    """
-    Pipeline complet pour une facture.
-    injecter=True -> crée réellement la facture dans l'ERP.
-    injecter=False -> extraction + validation seulement (mode test).
-    """
-    logger.info(f"=== Traitement de {chemin_fichier} ===")
+   
+    logger.info(f" Traitement de {chemin_fichier} ")
 
     images = charger_pages(chemin_fichier)
     texte_ocr = extraire_texte_ocr(images)

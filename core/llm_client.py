@@ -1,7 +1,4 @@
-"""
-Client pour l'appel au LLM via OpenRouter.
-Utilisé par tous les agents pour la structuration, le raisonnement et l'extraction.
-"""
+
 import os
 import json
 import time
@@ -90,7 +87,7 @@ class LLMClient:
         raw = self.chat(messages, **kwargs)
         cleaned = raw.strip()
 
-        # Cas 1 : le modèle a bien répondu en JSON pur (parfois entouré de ```json)
+        # Tout mache bien le modèle a renvoyé un JSON super Axel 
         if cleaned.startswith("```"):
             cleaned = cleaned.split("```")[1]
             if cleaned.startswith("json"):
@@ -102,8 +99,8 @@ class LLMClient:
         except json.JSONDecodeError:
             pass
 
-        # Cas 2 : le modèle a "pensé à voix haute" avant/après le JSON (modèles reasoning)
-        # On extrait la plus grande sous-chaîne entre la première { et la dernière }
+        
+        # Super Axel extrait la plus grande sous-chaîne entre la première { et la dernière }
         debut = raw.find("{")
         fin = raw.rfind("}")
 
