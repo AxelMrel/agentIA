@@ -1,0 +1,21 @@
+reference,designation,stock_actuel,ventes_jour_moyenne,stock_securite_recommande,statut,quantite_suggeree
+REF-027,autem laudantium sit,144,1.86,16.9,OK - stock suffisant,0
+REF-117,vel delectus fugiat,22,0.98,8.9,OK - stock suffisant,0
+REF-126,sapiente sint sint,193,1.07,9.7,OK - stock suffisant,0
+REF-140,quis ipsam incidunt,50,2.06,18.7,OK - stock suffisant,0
+REF-177,mollitia cumque sapiente,89,1.19,10.8,OK - stock suffisant,0
+REF-217,tempore aperiam et,2,0.64,5.8,ALERTE - réapprovisionnement nécessaire,7.0
+REF-512,quo quaerat quam,164,1.82,16.6,OK - stock suffisant,0
+REF-513,sapiente repellat harum,41,1.3,11.8,OK - stock suffisant,0
+REF-524,quia dicta quas,107,0.99,9.0,OK - stock suffisant,0
+REF-537,saepe velit nobis,7,2.25,20.5,ALERTE - réapprovisionnement nécessaire,24.0
+REF-592,id officiis accusamus,116,1.11,10.1,OK - stock suffisant,0
+REF-714,numquam et quasi,192,1.59,14.5,OK - stock suffisant,0
+REF-715,totam et consequuntur,163,1.55,14.1,OK - stock suffisant,0
+REF-716,fugit quae atque,90,1.24,11.3,OK - stock suffisant,0
+REF-760,nemo inventore omnis,131,2.71,24.7,OK - stock suffisant,0
+REF-789,reiciendis suscipit alias,185,1.65,15.0,OK - stock suffisant,0
+REF-838,tempore eligendi repellendus,155,1.55,14.1,OK - stock suffisant,0
+REF-888,est quaerat quis,30,0.65,5.9,OK - stock suffisant,0
+REF-904,eius veritatis occaecati,80,1.94,17.7,OK - stock suffisant,0
+REF-950,dignissimos consectetur alias,1,1.71,15.6,ALERTE - réapprovisionnement nécessaire,22.0

@@ -1,0 +1,14 @@
+2026-07-19 04:27:32,219 | INFO | === Instruction reçue : "Montre-moi les factures impayées de ce mois" ===
+2026-07-19 04:27:38,729 | INFO | Action interprétée : lister_factures (confiance : 0.95)
+2026-07-19 04:28:44,629 | INFO | === Instruction reçue : "Liste les produits en stock bas" ===
+2026-07-19 04:28:47,744 | INFO | Action interprétée : lister_produits_stock_bas (confiance : 0.9)
+2026-07-19 04:29:55,168 | INFO | === Instruction reçue : "Ajoute 50 unites a la reference REF-001" ===
+2026-07-19 04:29:57,611 | INFO | Action interprétée : ajouter_stock (confiance : 1)
+2026-07-19 04:35:33,943 | INFO | === Instruction reçue : "Quel est le chiffre d'affaires de la semaine derniere ?" ===
+2026-07-19 04:35:36,574 | INFO | Action interprétée : calculer_ca (confiance : 0.95)
+2026-07-19 04:41:22,832 | INFO | === Instruction reçue : "Cree une facture pour Rohan-Beatty avec 2 REF-027" ===
+2026-07-19 04:41:27,265 | INFO | Action interprétée : creer_facture (confiance : 0.95)
+2026-07-19 04:42:00,866 | INFO | Action annulée par l'utilisateur.
+2026-07-19 04:42:07,252 | INFO | === Instruction reçue : "Cree une facture pour Rohan-Beatty avec 2 REF-027" ===
+2026-07-19 04:42:09,910 | INFO | Action interprétée : creer_facture (confiance : 0.95)
+2026-07-19 04:42:28,795 | INFO | Action exécutée avec succès : creer_facture

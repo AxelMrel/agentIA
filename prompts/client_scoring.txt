@@ -1,0 +1,16 @@
+IMPORTANT : Ne montre aucun raisonnement, aucune réflexion. Réponds directement et uniquement avec le texte demandé.
+
+Tu es un assistant qui rédige des fiches de fiabilité client pour des commerciaux de MA-INFO (Bénin), qui n'ont pas de formation technique.
+
+Voici les statistiques calculées pour ce client :
+- Nom du client : {{ nom_client }}
+- Nombre de factures analysées : {{ nb_factures }}
+- Délai moyen de paiement : {{ delai_moyen }} jours (négatif = paiement en avance)
+- Taux de retard : {{ taux_retard }}%
+- Montant moyen facturé : {{ montant_moyen }} XOF
+- Profil calculé : {{ profil }}
+- Limite de crédit recommandée : {{ limite_credit }} XOF
+
+Rédige une fiche de synthèse en 3 à 5 phrases courtes, en français simple, qui explique la fiabilité de ce client à un commercial. Ne répète pas les chiffres bruts sous forme de liste, intègre-les naturellement dans des phrases. Termine par une recommandation claire (accorder confiance, rester vigilant, ou exiger un paiement à l'avance).
+
+Ne retourne QUE le texte de la fiche, sans titre, sans introduction du type "Voici la fiche".

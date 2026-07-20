@@ -1,0 +1,11 @@
+2026-07-19 04:27:38,737 | INFO | INSTRUCTION="Montre-moi les factures impayées de ce mois" | ACTION=lister_factures | CONFIANCE=0.95
+2026-07-19 04:27:45,274 | INFO | RESULTAT={"nb_resultats": 3, "factures": [{"numero": "FAC-20260719-0001", "client": "Rohan-Beatty", "date_emission": "2026-07-15", "montant_ttc": 375724.05, "statut": "impayee"}, {"numero": "FAC-20260719-0003", "client": "Rohan-Beatty", "date_emission": "2026-07-15", "montant_ttc": 375724.05, "statut": "impa
+2026-07-19 04:28:47,746 | INFO | INSTRUCTION="Liste les produits en stock bas" | ACTION=lister_produits_stock_bas | CONFIANCE=0.9
+2026-07-19 04:28:51,736 | INFO | RESULTAT={"seuil": 10, "nb_resultats": 3, "produits": [{"reference": "REF-217", "designation": "tempore aperiam et", "stock_actuel": 2}, {"reference": "REF-537", "designation": "saepe velit nobis", "stock_actuel": 7}, {"reference": "REF-950", "designation": "dignissimos consectetur alias", "stock_actuel": 1}
+2026-07-19 04:29:57,621 | INFO | INSTRUCTION="Ajoute 50 unites a la reference REF-001" | ACTION=ajouter_stock | CONFIANCE=1
+2026-07-19 04:35:36,582 | INFO | INSTRUCTION="Quel est le chiffre d'affaires de la semaine derniere ?" | ACTION=calculer_ca | CONFIANCE=0.95
+2026-07-19 04:35:41,360 | INFO | RESULTAT={"periode": "semaine_derniere", "nb_factures": 0, "chiffre_affaires_ttc": 0}
+2026-07-19 04:41:27,275 | INFO | INSTRUCTION="Cree une facture pour Rohan-Beatty avec 2 REF-027" | ACTION=creer_facture | CONFIANCE=0.95
+2026-07-19 04:42:00,868 | INFO | ECRITURE_ANNULEE | ACTION=creer_facture
+2026-07-19 04:42:09,930 | INFO | INSTRUCTION="Cree une facture pour Rohan-Beatty avec 2 REF-027" | ACTION=creer_facture | CONFIANCE=0.95
+2026-07-19 04:42:28,802 | INFO | ECRITURE_EXECUTEE | ACTION=creer_facture | DETAILS={"client_id": 2, "date_emission": "2026-07-19", "date_echeance": "2026-08-18", "lignes": [{"produit_id": 3, "quantite": 2, "prix_unitaire_ht": 39687.85, "remise": 0}]}
